@@ -22,3 +22,24 @@ Review the plan before applying; state should be stored remotely (S3 with lockin
 ## Notes
 
 Infrastructure changes go through the same review path as application code: plan output in the pull request, apply from CI with scoped credentials, and no manual console changes to resources Terraform owns.
+
+## Architecture diagram
+
+```mermaid
+flowchart TB
+    TF[Terraform] --> VPC[AWS VPC]
+    VPC --> EKS[EKS cluster]
+    TF --> IAM[IAM roles and policies]
+    IAM --> EKS
+    EKS --> RBAC[Kubernetes RBAC]
+    TF --> OUT[Outputs for automation]
+```
+
+
+
+
+
+
+
+
+
